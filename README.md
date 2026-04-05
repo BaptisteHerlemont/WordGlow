@@ -19,3 +19,10 @@ Le but est de faire une horloge avec des lettres  sous forme de LED pour indique
 
 Avec des LED blanches, et un contour soit bois soit métal et un petit controleur pour gérer cela 
 
+environ 45x45 cm avec la zone lettre 40x40 
+110 lettres au total 
+système ESP32 
+LED SK6812 white 
+tension de 5v
+2 boutons poussoirs au dos : H+ qui avance l'heure , et M+ qui avance les minutes 
+Le tout géré en C++
