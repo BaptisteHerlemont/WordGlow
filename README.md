@@ -1,4 +1,3 @@
-Le but est de faire une horloge avec des lettres  sous forme de LED pour indiquer l'heure suivant ce schéma : 
 
 
 
@@ -17,18 +16,26 @@ Le but est de faire une horloge avec des lettres  sous forme de LED pour indique
 |10 | E | T | S | D | E | M | I | E | P | A  | M  |
 
 
-Avec des LED blanches, et un contour soit bois soit métal et un petit controleur pour gérer cela 
 
-environ 45x45 cm avec la zone lettre 40x40 
+L’objectif est de créer une horloge compacte utilisant :
 
-110 lettres au total 
+- un ESP32 DevKit ;
+- des LEDs adressables WS2812B ;
+- une matrice de 11 × 10 caractères ;
+- 4 points lumineux pour les minutes intermédiaires ;
+- un module RTC DS3231 pour l’heure réelle ;
+- un boîtier imprimé en 3D.
 
-système ESP32 
+## État actuel
 
-LED SK6812 white 
+Cette version correspond à la phase de test logiciel avant achat et branchement du matériel.
 
-tension de 5v
+Elle permet de valider en simulation :
 
-2 boutons poussoirs au dos : H+ qui avance l'heure , et M+ qui avance les minutes 
+- la compilation du projet avec PlatformIO ;
+- l’exécution sur ESP32 virtuel via Wokwi ;
+- l’affichage des mots français selon l’heure ;
+- les paliers de 5 minutes ;
+- les 4 points de minutes intermédiaires ;
+- les boutons de test : +1 min, +5 min, +1 heure, luminosité et mode démo.
 
-Le tout géré en C++

@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "author": "Projet HORLOGE",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 120,
+      "left": -180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led-matrix",
+      "id": "matrix",
+      "top": -120,
+      "left": 80,
+      "attrs": {
+        "rows": "10",
+        "cols": "11",
+        "layout": "",
+        "brightness": "0.7",
+        "pixelShape": "circle",
+        "pixelSize": "3535"
+      }
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "dot1",
+      "top": -150,
+      "left": 40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "dot2",
+      "top": -150,
+      "left": 330,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "dot3",
+      "top": 210,
+      "left": 330,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-neopixel",
+      "id": "dot4",
+      "top": 210,
+      "left": 40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnMin1",
+      "top": 350,
+      "left": -160,
+      "attrs": { "color": "green", "label": "+1 min" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnMin5",
+      "top": 350,
+      "left": -60,
+      "attrs": { "color": "blue", "label": "+5 min" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnHour",
+      "top": 350,
+      "left": 40,
+      "attrs": { "color": "yellow", "label": "+1 h" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnBright",
+      "top": 350,
+      "left": 140,
+      "attrs": { "color": "orange", "label": "Lum" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btnDemo",
+      "top": 350,
+      "left": 240,
+      "attrs": { "color": "red", "label": "Demo" }
+    }
+  ],
+  "connections": [
+    [ "esp:5", "matrix:DIN", "green", [] ],
+    [ "esp:5V", "matrix:VDD", "red", [] ],
+    [ "esp:GND.1", "matrix:VSS", "black", [] ],
+
+    [ "matrix:DOUT", "dot1:DIN", "green", [] ],
+    [ "dot1:DOUT", "dot2:DIN", "green", [] ],
+    [ "dot2:DOUT", "dot3:DIN", "green", [] ],
+    [ "dot3:DOUT", "dot4:DIN", "green", [] ],
+
+    [ "esp:5V", "dot1:VDD", "red", [] ],
+    [ "esp:5V", "dot2:VDD", "red", [] ],
+    [ "esp:5V", "dot3:VDD", "red", [] ],
+    [ "esp:5V", "dot4:VDD", "red", [] ],
+
+    [ "esp:GND.1", "dot1:VSS", "black", [] ],
+    [ "esp:GND.1", "dot2:VSS", "black", [] ],
+    [ "esp:GND.1", "dot3:VSS", "black", [] ],
+    [ "esp:GND.1", "dot4:VSS", "black", [] ],
+
+    [ "btnMin1:1.l", "esp:13", "green", [] ],
+    [ "btnMin1:2.l", "esp:GND.2", "black", [] ],
+
+    [ "btnMin5:1.l", "esp:12", "blue", [] ],
+    [ "btnMin5:2.l", "esp:GND.2", "black", [] ],
+
+    [ "btnHour:1.l", "esp:14", "yellow", [] ],
+    [ "btnHour:2.l", "esp:GND.2", "black", [] ],
+
+    [ "btnBright:1.l", "esp:27", "orange", [] ],
+    [ "btnBright:2.l", "esp:GND.2", "black", [] ],
+
+    [ "btnDemo:1.l", "esp:26", "red", [] ],
+    [ "btnDemo:2.l", "esp:GND.2", "black", [] ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf"
+  }
+}
